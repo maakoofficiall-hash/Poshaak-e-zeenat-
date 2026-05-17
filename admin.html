@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Poshaak-E-Zeenat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #b8962e;
+      --gold-light: #d4af5a;
+      --black: #0e0e0e;
+      --dark: #1a1a1a;
+      --light: #f9f6f1;
+      --white: #ffffff;
+      --grey: #6b6b6b;
+      --red: #c0392b;
+      --green: #27ae60;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--light);
+      color: var(--black);
+      min-height: 100vh;
+    }
+
+    /* ── LOGIN ── */
+    #loginScreen {
+      min-height: 100vh;
+      background: var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-box {
+      background: var(--dark);
+      border: 1px solid rgba(184,150,46,0.25);
+      padding: 56px 48px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+
+    .login-logo {
+      height: 70px;
+      filter: brightness(0) invert(1);
+      margin-bottom: 32px;
+    }
+
+    .login-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .login-sub {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 40px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 8px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(184,150,46,0.2);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .form-input:focus { border-color: var(--gold); }
+
+    .btn-login {
+      width: 100%;
+      padding: 16px;
+      background: var(--gold);
+      border: none;
+      color: var(--black);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.3s;
+    }
+
+    .btn-login:hover { background: var(--gold-light); }
+
+    .login-error {
+      color: #e74c3c;
+      font-size: 12px;
+      margin-top: 12px;
+      display: none;
+    }
+
+    /* ── ADMIN PANEL ── */
+    #adminPanel { display: none; }
+
+    .admin-header {
+      background: var(--black);
+      border-bottom: 1px solid rgba(184,150,46,0.2);
+      padding: 0 40px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .admin-header img {
+      height: 44px;
+      filter: brightness(0) invert(1);
+    }
+
+    .admin-header-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .admin-badge {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(184,150,46,0.3);
+      padding: 6px 14px;
+    }
+
+    .btn-logout {
+      background: none;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.6);
+      padding: 8px 16px;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      transition: all 0.3s;
+    }
+
+    .btn-logout:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .admin-body {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 0;
+      min-height: calc(100vh - 64px);
+    }
+
+    /* ── ADD FORM ── */
+    .add-panel {
+      background: var(--white);
+      border-right: 1px solid rgba(0,0,0,0.08);
+      padding: 40px 36px;
+      overflow-y: auto;
+    }
+
+    .add-panel-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      color: var(--black);
+      margin-bottom: 4px;
+    }
+
+    .add-panel-sub {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 32px;
+    }
+
+    .admin-form .form-label { color: var(--grey); }
+
+    .admin-form .form-input {
+      background: var(--light);
+      border: 1px solid rgba(0,0,0,0.1);
+      color: var(--black);
+    }
+
+    .admin-form .form-input:focus { border-color: var(--gold); }
+
+    textarea.form-input {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    select.form-input {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b6b6b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+    }
+
+    .img-upload-area {
+      border: 2px dashed rgba(184,150,46,0.3);
+      padding: 32px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .img-upload-area:hover { border-color: var(--gold); }
+
+    .img-upload-area input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .upload-icon { font-size: 32px; margin-bottom: 8px; }
+
+    .upload-text {
+      font-size: 12px;
+      color: var(--grey);
+      line-height: 1.6;
+    }
+
+    .img-preview {
+      margin-top: 12px;
+      display: none;
+    }
+
+    .img-preview img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .btn-add {
+      width: 100%;
+      padding: 16px;
+      background: var(--black);
+      border: none;
+      color: var(--gold-light);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: background 0.3s;
+    }
+
+    .btn-add:hover { background: var(--dark); }
+    .btn-add:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      padding: 16px 24px;
+      font-size: 13px;
+      letter-spacing: 1px;
+      z-index: 9999;
+      display: none;
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .toast.success { background: var(--green); color: var(--white); }
+    .toast.error { background: var(--red); color: var(--white); }
+
+    /* ── PRODUCT LIST ── */
+    .list-panel {
+      padding: 40px;
+      overflow-y: auto;
+    }
+
+    .list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+
+    .list-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+    }
+
+    .product-count {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--grey);
+    }
+
+    .admin-products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .admin-product-card {
+      background: var(--white);
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .admin-product-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .admin-card-body {
+      padding: 16px;
+    }
+
+    .admin-card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .admin-card-cat {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .admin-card-price {
+      font-size: 16px;
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--black);
+      margin-bottom: 12px;
+    }
+
+    .btn-delete {
+      width: 100%;
+      padding: 10px;
+      background: transparent;
+      border: 1px solid rgba(192,57,43,0.3);
+      color: var(--red);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-delete:hover {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 80px 40px;
+      color: var(--grey);
+    }
+
+    .empty-icon { font-size: 48px; margin-bottom: 16px; }
+    .empty-text { font-family: 'Cormorant Garamond', serif; font-size: 22px; }
+
+    /* ── CONFIG NOTICE ── */
+    .config-notice {
+      background: rgba(184,150,46,0.1);
+      border: 1px solid rgba(184,150,46,0.3);
+      border-left: 4px solid var(--gold);
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      font-size: 12px;
+      color: var(--charcoal);
+      line-height: 1.7;
+    }
+
+    .config-notice strong { color: var(--gold); }
+
+    @media (max-width: 900px) {
+      .admin-body { grid-template-columns: 1fr; }
+      .admin-header { padding: 0 20px; }
+      .add-panel { padding: 28px 20px; }
+      .list-panel { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <img src="public/logo.png" alt="Logo" class="login-logo" />
+    <h1 class="login-title">Admin Panel</h1>
+    <p class="login-sub">Poshaak-E-Zeenat</p>
+
+    <div class="form-group">
+      <label class="form-label">Username</label>
+      <input type="text" id="loginUser" class="form-input" placeholder="Enter username" />
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input type="password" id="loginPass" class="form-input" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()" />
+    </div>
+    <button class="btn-login" onclick="doLogin()">Login</button>
+    <div class="login-error" id="loginError">Invalid username or password.</div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel">
+  <div class="admin-header">
+    <img src="public/logo.png" alt="Logo" />
+    <div class="admin-header-right">
+      <span class="admin-badge">Admin</span>
+      <button class="btn-logout" onclick="doLogout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="admin-body">
+    <!-- ADD PRODUCT -->
+    <div class="add-panel">
+      <h2 class="add-panel-title">Add Product</h2>
+      <p class="add-panel-sub">New Listing</p>
+
+      <div class="config-notice">
+        <strong>⚙️ Setup Required:</strong> To save products permanently, add your GitHub token to the <code>CONFIG</code> section at the top of <strong>admin.html</strong>. Until then, changes are saved locally for testing.
+      </div>
+
+      <div class="admin-form">
+        <div class="form-group">
+          <label class="form-label">Product Name</label>
+          <input type="text" id="pName" class="form-input" placeholder="e.g. Royal Embroidered Kurta" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select id="pCategory" class="form-input">
+            <option value="">Select category</option>
+            <option value="Clothes">Clothes</option>
+            <option value="Perfumes">Perfumes</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Shoes">Shoes</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Price (PKR)</label>
+          <input type="number" id="pPrice" class="form-input" placeholder="e.g. 3500" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea id="pDesc" class="form-input" placeholder="Describe the product — material, occasion, size info..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Product Image</label>
+          <div class="img-upload-area" id="uploadArea">
+            <input type="file" id="pImage" accept="image/*" onchange="previewImage(event)" />
+            <div class="upload-icon">📷</div>
+            <div class="upload-text">Click to upload product image<br/><small>JPG, PNG — max 2MB</small></div>
+          </div>
+          <div class="img-preview" id="imgPreview">
+            <img id="previewImg" src="" alt="Preview" />
+          </div>
+        </div>
+
+        <button class="btn-add" id="addBtn" onclick="addProduct()">✦ Add Product</button>
+      </div>
+    </div>
+
+    <!-- PRODUCT LIST -->
+    <div class="list-panel">
+      <div class="list-header">
+        <h2 class="list-title">All Products</h2>
+        <span class="product-count" id="productCount">0 items</span>
+      </div>
+      <div class="admin-products-grid" id="adminGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ═══════════════════════════════════════════════
+  //  CONFIG — Fill these in once you have GitHub token
+  // ═══════════════════════════════════════════════
+  const CONFIG = {
+    ADMIN_USERNAME: 'admin',       // Change this!
+    ADMIN_PASSWORD: 'pz2025',     // Change this!
+    GITHUB_TOKEN: '',              // Paste your GitHub token here
+    GITHUB_OWNER: '',              // Your GitHub username
+    GITHUB_REPO: '',               // Your repo name
+    GITHUB_BRANCH: 'main'
+  };
+  // ═══════════════════════════════════════════════
+
+  let products = [];
+  let imageBase64 = '';
+
+  // ── AUTH ──
+  function doLogin() {
+    const u = document.getElementById('loginUser').value.trim();
+    const p = document.getElementById('loginPass').value.trim();
+    if (u === CONFIG.ADMIN_USERNAME && p === CONFIG.ADMIN_PASSWORD) {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('adminPanel').style.display = 'block';
+      loadProducts();
+    } else {
+      document.getElementById('loginError').style.display = 'block';
+    }
+  }
+
+  function doLogout() {
+    document.getElementById('loginScreen').style.display = 'flex';
+    document.getElementById('adminPanel').style.display = 'none';
+    document.getElementById('loginUser').value = '';
+    document.getElementById('loginPass').value = '';
+  }
+
+  // ── TOAST ──
+  function showToast(msg, type = 'success') {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = `toast ${type}`;
+    t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 3500);
+  }
+
+  // ── IMAGE ──
+  function previewImage(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      imageBase64 = ev.target.result;
+      document.getElementById('previewImg').src = imageBase64;
+      document.getElementById('imgPreview').style.display = 'block';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // ── LOAD PRODUCTS ──
+  async function loadProducts() {
+    try {
+      const res = await fetch('public/products.json?t=' + Date.now());
+      products = await res.json();
+    } catch {
+      products = JSON.parse(localStorage.getItem('pz_products') || '[]');
+    }
+    renderAdminGrid();
+  }
+
+  // ── RENDER ADMIN GRID ──
+  function renderAdminGrid() {
+    const grid = document.getElementById('adminGrid');
+    document.getElementById('productCount').textContent = `${products.length} items`;
+
+    if (products.length === 0) {
+      grid.innerHTML = `
+        <div class="empty-state" style="grid-column:1/-1">
+          <div class="empty-icon">🛍️</div>
+          <div class="empty-text">No products yet. Add your first one!</div>
+        </div>`;
+      return;
+    }
+
+    grid.innerHTML = products.map((p, i) => `
+      <div class="admin-product-card">
+        <img src="${p.image}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/240x180?text=Image'" />
+        <div class="admin-card-body">
+          <div class="admin-card-cat">${p.category}</div>
+          <div class="admin-card-name">${p.name}</div>
+          <div class="admin-card-price">Rs. ${p.price.toLocaleString()} PKR</div>
+          <button class="btn-delete" onclick="deleteProduct(${i})">Delete</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ── ADD PRODUCT ──
+  async function addProduct() {
+    const name = document.getElementById('pName').value.trim();
+    const category = document.getElementById('pCategory').value;
+    const price = parseInt(document.getElementById('pPrice').value);
+    const desc = document.getElementById('pDesc').value.trim();
+
+    if (!name || !category || !price || !desc || !imageBase64) {
+      showToast('Please fill in all fields and upload an image.', 'error');
+      return;
+    }
+
+    const btn = document.getElementById('addBtn');
+    btn.disabled = true;
+    btn.textContent = 'Saving...';
+
+    const newProduct = {
+      id: Date.now().toString(),
+      name, category, price, description: desc,
+      image: imageBase64,
+      inStock: true
+    };
+
+    products.push(newProduct);
+
+    const saved = await saveProducts();
+
+    if (saved) {
+      showToast('✦ Product added successfully!');
+      resetForm();
+      renderAdminGrid();
+    } else {
+      products.pop();
+      showToast('Failed to save. Check GitHub config.', 'error');
+    }
+
+    btn.disabled = false;
+    btn.textContent = '✦ Add Product';
+  }
+
+  // ── SAVE (GitHub or localStorage) ──
+  async function saveProducts() {
+    // If GitHub is configured, save there
+    if (CONFIG.GITHUB_TOKEN && CONFIG.GITHUB_OWNER && CONFIG.GITHUB_REPO) {
+      return await saveToGitHub();
+    }
+    // Fallback: localStorage
+    localStorage.setItem('pz_products', JSON.stringify(products));
+    showToast('⚠️ Saved locally only. Configure GitHub to make it live.', 'success');
+    return true;
+  }
+
+  async function saveToGitHub() {
+    const path = 'public/products.json';
+    const content = btoa(unescape(encodeURIComponent(JSON.stringify(products, null, 2))));
+
+    // Get current SHA
+    let sha = '';
+    try {
+      const r = await fetch(`https://api.github.com/repos/${CONFIG.GITHUB_OWNER}/${CONFIG.GITHUB_REPO}/contents/${path}`, {
+        headers: { Authorization: `token ${CONFIG.GITHUB_TOKEN}` }
+      });
+      if (r.ok) { const d = await r.json(); sha = d.sha; }
+    } catch {}
+
+    const body = {
+      message: `Update products — ${new Date().toLocaleString('en-PK')}`,
+      content,
+      branch: CONFIG.GITHUB_BRANCH,
+      ...(sha ? { sha } : {})
+    };
+
+    try {
+      const res = await fetch(`https://api.github.com/repos/${CONFIG.GITHUB_OWNER}/${CONFIG.GITHUB_REPO}/contents/${path}`, {
+        method: 'PUT',
+        headers: {
+          Authorization: `token ${CONFIG.GITHUB_TOKEN}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(body)
+      });
+      return res.ok;
+    } catch {
+      return false;
+    }
+  }
+
+  // ── DELETE ──
+  async function deleteProduct(i) {
+    if (!confirm(`Delete "${products[i].name}"?`)) return;
+    products.splice(i, 1);
+    await saveProducts();
+    renderAdminGrid();
+    showToast('Product deleted.');
+  }
+
+  // ── RESET FORM ──
+  function resetForm() {
+    document.getElementById('pName').value = '';
+    document.getElementById('pCategory').value = '';
+    document.getElementById('pPrice').value = '';
+    document.getElementById('pDesc').value = '';
+    document.getElementById('pImage').value = '';
+    document.getElementById('imgPreview').style.display = 'none';
+    imageBase64 = '';
+  }
+</script>
+</body>
+</html>
